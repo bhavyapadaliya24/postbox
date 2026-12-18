@@ -424,6 +424,123 @@ button:focus-visible {
 }
 
 /* ==========================================================================
+   Auth Pages (Register & Login)
+   ========================================================================== */
+.pb-auth-section {
+  padding: 3.5rem 0 4.5rem;
+}
+
+.pb-auth-card {
+  max-width: 470px;
+  margin: 0 auto;
+  background: var(--pb-surface);
+  border: 1px solid var(--pb-border);
+  border-radius: var(--pb-radius-xl);
+  padding: 2.5rem 2.25rem;
+  box-shadow: var(--pb-shadow-md);
+}
+
+.pb-auth-title {
+  font-size: clamp(1.6rem, 2.5vw, 1.95rem);
+  margin-bottom: 0.45rem;
+}
+
+.pb-auth-subtitle {
+  color: var(--pb-muted);
+  font-size: 0.96rem;
+  margin-bottom: 1.75rem;
+}
+
+.pb-form-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--pb-ink);
+  margin-bottom: 0.45rem;
+}
+
+.pb-form-control {
+  background-color: #FAF8F5;
+  border: 1px solid rgba(25, 20, 58, 0.14);
+  border-radius: 14px;
+  padding: 0.78rem 1rem;
+  font-size: 0.96rem;
+  color: var(--pb-ink);
+  transition: border-color var(--pb-transition), box-shadow var(--pb-transition), background-color var(--pb-transition);
+}
+
+.pb-form-control::placeholder {
+  color: #938FA8;
+}
+
+.pb-form-control:focus {
+  background-color: #FFFFFF;
+  border-color: var(--pb-coral);
+  box-shadow: 0 0 0 4px rgba(255, 92, 64, 0.14);
+  color: var(--pb-ink);
+}
+
+.pb-form-control.is-invalid {
+  border-color: #DC3545;
+  background-color: #FFFFFF;
+}
+
+.pb-password-wrap {
+  position: relative;
+}
+
+.pb-password-wrap .pb-form-control {
+  padding-right: 3rem;
+}
+
+.pb-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.65rem;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--pb-muted);
+  padding: 0.35rem 0.45rem;
+  border-radius: 10px;
+  cursor: pointer;
+  line-height: 1;
+  transition: color var(--pb-transition), background-color var(--pb-transition);
+}
+
+.pb-password-toggle:hover,
+.pb-password-toggle:focus {
+  color: var(--pb-ink);
+  background-color: rgba(25, 20, 58, 0.06);
+}
+
+.pb-auth-divider {
+  border-top: 1px solid var(--pb-border);
+  margin: 1.5rem 0 1.25rem;
+}
+
+.pb-auth-link {
+  color: var(--pb-coral);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pb-auth-link:hover,
+.pb-auth-link:focus {
+  text-decoration: underline;
+  color: #E0462C;
+}
+
+.pb-check-input:checked {
+  background-color: var(--pb-coral);
+  border-color: var(--pb-coral);
+}
+
+.pb-check-input:focus {
+  border-color: var(--pb-coral);
+  box-shadow: 0 0 0 4px rgba(255, 92, 64, 0.14);
+}
+
+/* ==========================================================================
    Subtle Scroll Fade-In
    ========================================================================== */
 .js-enabled .reveal {
@@ -477,4 +594,6 @@ button:focus-visible {
   .pb-nav-actions .btn-pb-coral { flex: 1 1 auto; text-align: center; }
   .pb-security-card { padding: 1.85rem 1.25rem; border-radius: 22px; }
   .pb-cta-card { padding: 2.35rem 1.25rem; border-radius: 22px; }
+  .pb-auth-section { padding: 2rem 0 3rem; }
+  .pb-auth-card { padding: 1.75rem 1.25rem; border-radius: 22px; }
 }

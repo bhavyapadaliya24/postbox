@@ -1,6 +1,6 @@
 /**
- * Post Box: Friendly Landing Interactions
- * Handles subtle fade-in on scroll and auto-closing mobile navigation.
+ * Post Box: Friendly Landing & Auth Interactions
+ * Handles subtle fade-in on scroll, mobile nav collapse, and password toggles.
  */
 (function () {
   "use strict";
@@ -35,6 +35,58 @@
           window.bootstrap.Collapse.getOrCreateInstance(navbarCollapse).hide();
         }
       });
+    });
+  }
+
+  // 3. Password visibility toggles on auth forms
+  document.querySelectorAll("[data-toggle-password]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-toggle-password");
+      const input = targetId ? document.getElementById(targetId) : null;
+      const icon = btn.querySelector("i");
+      if (!input) return;
+
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+      btn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+      if (icon) {
+        icon.classList.toggle("bi-eye", !isHidden);
+        icon.classList.toggle("bi-eye-slash", isHidden);
+      }
+    });
+  });
+
+  // 4. Client-side confirm password match check on Register form
+  const registerForm = document.getElementById("registerForm");
+  const passwordInput = document.getElementById("password");
+  const confirmInput = document.getElementById("confirm_password");
+  const confirmError = document.getElementById("confirmPasswordClientError");
+
+  if (registerForm && passwordInput && confirmInput) {
+    const checkMatch = () => {
+      if (!confirmInput.value) {
+        confirmInput.classList.remove("is-invalid");
+        if (confirmError) confirmError.textContent = "";
+        return true;
+      }
+      const matches = passwordInput.value === confirmInput.value;
+      confirmInput.classList.toggle("is-invalid", !matches);
+      if (confirmError) {
+        confirmError.textContent = matches ? "" : "Passwords do not match.";
+      }
+      return matches;
+    };
+
+    confirmInput.addEventListener("input", checkMatch);
+    passwordInput.addEventListener("input", () => {
+      if (confirmInput.value) checkMatch();
+    });
+
+    registerForm.addEventListener("submit", (event) => {
+      if (!checkMatch()) {
+        event.preventDefault();
+        confirmInput.focus();
+      }
     });
   }
 })();

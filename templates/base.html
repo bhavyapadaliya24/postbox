@@ -60,10 +60,10 @@
             </li>
           </ul>
 
-          {# Backend-friendly auth slot: replace /login & /register with url_for(...) when auth routes are added #}
+          {# Backend-friendly auth slot: add current_user checks when session auth is implemented #}
           <div class="pb-nav-actions d-flex align-items-center gap-2 pt-3 pt-lg-0">
-            <a href="/login" class="btn-pb-text">Login</a>
-            <a href="/register" class="btn btn-pb-coral">Register</a>
+            <a href="{{ url_for('login') }}" class="btn-pb-text">Login</a>
+            <a href="{{ url_for('register') }}" class="btn btn-pb-coral">Register</a>
           </div>
         </div>
       </div>

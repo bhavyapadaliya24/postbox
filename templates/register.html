@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | Post Box{% endblock %}
+{% block meta_description %}Create your Post Box account and start sending emails from your own inbox simply and securely.{% endblock %}
+
+{% block content %}
+  {% set field_errors = errors if errors is defined and errors else {} %}
+
+  <section class="pb-auth-section">
+    <div class="pb-container">
+      <div class="pb-auth-card">
+        <div class="text-center mb-4">
+          <h1 class="pb-auth-title">Create your account</h1>
+          <p class="pb-auth-subtitle mb-0">
+            Start sending emails from your own inbox in under a minute.
+          </p>
+        </div>
+
+        <form id="registerForm" action="{{ url_for('register') }}" method="POST">
+          {# Automatically includes CSRF token if Flask-WTF CSRFProtect is enabled #}
+          {% if csrf_token is defined %}
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% endif %}
+
+          <!-- Full Name -->
+          <div class="mb-3">
+            <label for="full_name" class="form-label pb-form-label">Full name</label>
+            <input
+              type="text"
+              class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('full_name') }}"
+              id="full_name"
+              name="full_name"
+              placeholder="Bhavya Padaliya"
+              autocomplete="name"
+              value="{{ request.form.get('full_name', '') }}"
+              required
+            >
+            {% if field_errors.get('full_name') %}
+              <div class="invalid-feedback d-block">{{ field_errors.get('full_name') }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Email Address -->
+          <div class="mb-3">
+            <label for="email" class="form-label pb-form-label">Email address</label>
+            <input
+              type="email"
+              class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('email') }}"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              value="{{ request.form.get('email', '') }}"
+              required
+            >
+            {% if field_errors.get('email') %}
+              <div class="invalid-feedback d-block">{{ field_errors.get('email') }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="password" class="form-label pb-form-label">Password</label>
+            <div class="pb-password-wrap">
+              <input
+                type="password"
+                class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('password') }}"
+                id="password"
+                name="password"
+                placeholder="At least 8 characters"
+                autocomplete="new-password"
+                minlength="8"
+                aria-describedby="passwordHint"
+                required
+              >
+              <button
+                type="button"
+                class="pb-password-toggle"
+                data-toggle-password="password"
+                aria-label="Show password"
+              >
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div id="passwordHint" class="form-text small" style="color: var(--pb-muted);">
+              Use at least 8 characters for your Post Box login.
+            </div>
+            {% if field_errors.get('password') %}
+              <div class="invalid-feedback d-block">{{ field_errors.get('password') }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="mb-4">
+            <label for="confirm_password" class="form-label pb-form-label">Confirm password</label>
+            <div class="pb-password-wrap">
+              <input
+                type="password"
+                class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('confirm_password') }}"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
+              <button
+                type="button"
+                class="pb-password-toggle"
+                data-toggle-password="confirm_password"
+                aria-label="Show confirm password"
+              >
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div id="confirmPasswordClientError" class="invalid-feedback d-block">
+              {{ field_errors.get('confirm_password', '') }}
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-pb-coral btn-pb-lg w-100">
+            Create Account
+            <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <div class="pb-auth-divider"></div>
+
+        <p class="text-center mb-2 small" style="color: var(--pb-muted);">
+          Already have an account?
+          <a href="{{ url_for('login') }}" class="pb-auth-link ms-1">Login</a>
+        </p>
+        <p class="text-center mb-0 small" style="color: var(--pb-muted);">
+          You will connect your email with a safe app password after signing in.
+        </p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

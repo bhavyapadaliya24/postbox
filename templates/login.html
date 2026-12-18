@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Post Box{% endblock %}
+{% block meta_description %}Sign in to your Post Box account to send emails from your own inbox simply and securely.{% endblock %}
+
+{% block content %}
+  {% set field_errors = errors if errors is defined and errors else {} %}
+
+  <section class="pb-auth-section">
+    <div class="pb-container">
+      <div class="pb-auth-card">
+        <div class="text-center mb-4">
+          <h1 class="pb-auth-title">Welcome back</h1>
+          <p class="pb-auth-subtitle mb-0">
+            Sign in to send emails and view your delivery history.
+          </p>
+        </div>
+
+        {% if field_errors.get('general') %}
+          <div class="alert alert-danger rounded-4 small mb-3" role="alert">
+            {{ field_errors.get('general') }}
+          </div>
+        {% endif %}
+
+        <form id="loginForm" action="{{ url_for('login') }}" method="POST">
+          {# Automatically includes CSRF token if Flask-WTF CSRFProtect is enabled #}
+          {% if csrf_token is defined %}
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% endif %}
+
+          <!-- Email Address -->
+          <div class="mb-3">
+            <label for="email" class="form-label pb-form-label">Email address</label>
+            <input
+              type="email"
+              class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('email') }}"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              value="{{ request.form.get('email', '') }}"
+              required
+            >
+            {% if field_errors.get('email') %}
+              <div class="invalid-feedback d-block">{{ field_errors.get('email') }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="password" class="form-label pb-form-label">Password</label>
+            <div class="pb-password-wrap">
+              <input
+                type="password"
+                class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('password') }}"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              >
+              <button
+                type="button"
+                class="pb-password-toggle"
+                data-toggle-password="password"
+                aria-label="Show password"
+              >
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            {% if field_errors.get('password') %}
+              <div class="invalid-feedback d-block">{{ field_errors.get('password') }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Remember Me -->
+          <div class="d-flex align-items-center justify-content-between mb-4">
+            <div class="form-check mb-0">
+              <input
+                class="form-check-input pb-check-input"
+                type="checkbox"
+                id="remember"
+                name="remember"
+                value="1"
+                {% if request.form.get('remember') %}checked{% endif %}
+              >
+              <label class="form-check-label small fw-semibold" for="remember" style="color: var(--pb-muted);">
+                Keep me signed in
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-pb-coral btn-pb-lg w-100">
+            Login
+            <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <div class="pb-auth-divider"></div>
+
+        <p class="text-center mb-2 small" style="color: var(--pb-muted);">
+          New to Post Box?
+          <a href="{{ url_for('register') }}" class="pb-auth-link ms-1">Create an account</a>
+        </p>
+        <p class="text-center mb-0 small" style="color: var(--pb-muted);">
+          Your account credentials and app password stay safely encrypted.
+        </p>
+      </div>
+    </div>
+  </section>
+{% endblock %}
