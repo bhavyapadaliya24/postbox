@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}Post Box | Send emails from your own account, simply and securely{% endblock %}
+
+{% block content %}
+  {# Structured template lists so future Flask routes can easily pass or customize items #}
+  {% set features = [
+    {
+      "tone": "pb-tone-coral",
+      "icon": "bi-envelope-at-fill",
+      "title": "Use your own email",
+      "description": "Send directly from your existing Gmail, Outlook, or Yahoo account with no new email address needed."
+    },
+    {
+      "tone": "pb-tone-lilac",
+      "icon": "bi-shield-lock-fill",
+      "title": "Encrypted app passwords",
+      "description": "Your app password is locked away with encryption and never saved as readable text."
+    },
+    {
+      "tone": "pb-tone-mint",
+      "icon": "bi-lightning-charge-fill",
+      "title": "Compose and send in seconds",
+      "description": "Write your message in a calm, clutter-free screen and send it right away."
+    },
+    {
+      "tone": "pb-tone-amber",
+      "icon": "bi-clock-history",
+      "title": "Send history and status tracking",
+      "description": "See every email you sent and check whether it was delivered, all in one place."
+    },
+    {
+      "tone": "pb-tone-sky",
+      "icon": "bi-plug-fill",
+      "title": "Test your connection before sending",
+      "description": "Make sure your email account is connected properly with a quick one-click check."
+    },
+    {
+      "tone": "pb-tone-rose",
+      "icon": "bi-person-check-fill",
+      "title": "Secure user accounts",
+      "description": "Your own private sign-in keeps your connected email details and history just for you."
+    }
+  ] %}
+
+  {% set steps = [
+    {
+      "number": "1",
+      "title": "Register",
+      "description": "Create your free Post Box account in less than a minute."
+    },
+    {
+      "number": "2",
+      "title": "Connect your email with an app password",
+      "description": "Pick Gmail, Outlook, or Yahoo and paste your app password safely."
+    },
+    {
+      "number": "3",
+      "title": "Compose and send",
+      "description": "Check your connection, write your message, and send with confidence."
+    }
+  ] %}
+
+  <!-- 1. Hero Section -->
+  <section class="pb-hero">
+    <div class="pb-container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <h1 class="pb-hero-title">
+            Send emails from your own account,
+            <span class="pb-highlight">simply and securely</span>
+          </h1>
+
+          <p class="pb-hero-subtitle">
+            Connect your Gmail, Outlook, or Yahoo account using a safe app password. Write emails, test your connection, and track what you send in one clean place.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 pb-cta-actions">
+            <a href="/register" class="btn btn-pb-coral btn-pb-lg">
+              Get Started
+              <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+            </a>
+            <a href="/login" class="btn btn-pb-outline btn-pb-lg">
+              Login
+            </a>
+          </div>
+        </div>
+
+        <!-- Friendly Illustration -->
+        <div class="col-lg-6">
+          <div class="pb-showcase-art">
+            <img
+              src="{{ url_for('static', filename='img/hero-illustration.svg') }}"
+              alt="Friendly flat illustration of a smiling person at a laptop sending emails with floating envelopes and a flying paper plane"
+              class="img-fluid w-100"
+              width="500"
+              height="380"
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Features Section -->
+  <section id="features" class="pb-section">
+    <div class="pb-container">
+      <div class="text-center mb-5 reveal">
+        <h2 class="pb-section-title">Everything you need, nothing confusing</h2>
+        <p class="pb-section-subtitle">
+          Built to make sending emails from your own inbox feel effortless and safe.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        {% for feature in features %}
+          <div class="col-12 col-md-6 col-lg-4 reveal">
+            <article class="pb-feature-card">
+              <div class="pb-icon-tile {{ feature.tone }}" aria-hidden="true">
+                <i class="bi {{ feature.icon }}"></i>
+              </div>
+              <h3 class="pb-feature-title">{{ feature.title }}</h3>
+              <p class="pb-feature-desc">{{ feature.description }}</p>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. How It Works Section -->
+  <section id="how-it-works" class="pb-section pt-2">
+    <div class="pb-container">
+      <div class="text-center mb-5 reveal">
+        <h2 class="pb-section-title">Ready in three easy steps</h2>
+        <p class="pb-section-subtitle">
+          No complicated settings. Just connect your email once and start sending.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        {% for step in steps %}
+          <div class="col-12 col-md-4 reveal">
+            <div class="pb-step-card">
+              <div class="pb-step-circle" aria-hidden="true">{{ step.number }}</div>
+              <h3 class="pb-step-title">{{ step.title }}</h3>
+              <p class="pb-step-desc">{{ step.description }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Security Highlight Card -->
+  <section id="security" class="pb-section pt-2">
+    <div class="pb-container">
+      <div class="pb-security-card reveal">
+        <div class="row align-items-center gy-4 text-center text-md-start">
+          <div class="col-12 col-md-auto">
+            <div class="pb-security-lock" aria-hidden="true">
+              <i class="bi bi-lock-fill"></i>
+            </div>
+          </div>
+          <div class="col-12 col-md">
+            <h2 class="pb-security-title">Your app password is encrypted and never stored in plain text</h2>
+            <p class="pb-security-desc mb-0">
+              Your main email password stays completely private with you. Post Box locks your app password with encryption so nobody can read it.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Final Call-to-Action Band -->
+  <section class="pb-section pt-2">
+    <div class="pb-container">
+      <div class="pb-cta-card reveal">
+        <h2 class="pb-section-title mb-2">Ready to start sending?</h2>
+        <p class="pb-section-subtitle mb-4">
+          Create your account in under a minute and send your first email from your own inbox.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3 pb-cta-actions">
+          <a href="/register" class="btn btn-pb-coral btn-pb-lg">
+            Register
+            <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          </a>
+          <a href="/login" class="btn btn-pb-outline btn-pb-lg">
+            Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

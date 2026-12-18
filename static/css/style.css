@@ -1,0 +1,480 @@
+/* ==========================================================================
+   Post Box: Minimalist Warm Porcelain & Royal Ink Stylesheet
+   ========================================================================== */
+
+:root {
+  --pb-bg: #FAF8F5;
+  --pb-surface: #FFFFFF;
+  --pb-ink: #19143A;
+  --pb-ink-soft: #2E2761;
+  --pb-muted: #5C5876;
+  --pb-coral: #FF5C40;
+  --pb-coral-2: #FF7A45;
+  --pb-coral-grad: linear-gradient(135deg, #FF5C40 0%, #FF7A45 100%);
+  --pb-border: rgba(25, 20, 58, 0.08);
+  --pb-shadow-sm: 0 10px 28px rgba(25, 20, 58, 0.05);
+  --pb-shadow-md: 0 18px 44px rgba(25, 20, 58, 0.08);
+  --pb-shadow-hover: 0 22px 50px rgba(25, 20, 58, 0.12);
+  --pb-radius-xl: 28px;
+  --pb-radius-lg: 22px;
+  --pb-radius-pill: 999px;
+  --pb-transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--pb-bg);
+  color: var(--pb-ink);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .pb-brand-text {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--pb-ink);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(255, 92, 64, 0.45);
+  outline-offset: 3px;
+}
+
+.pb-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* ==========================================================================
+   Floating Pill Navbar
+   ========================================================================== */
+.pb-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  padding: 1rem 1rem 0;
+}
+
+.pb-navbar {
+  max-width: 1180px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 26px;
+  padding: 0.65rem 1.25rem;
+  box-shadow: 0 12px 34px rgba(25, 20, 58, 0.06);
+}
+
+.pb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+.pb-brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--pb-coral-grad);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 18px rgba(255, 92, 64, 0.28);
+  transition: transform var(--pb-transition);
+}
+
+.pb-brand:hover .pb-brand-icon {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.pb-brand-text {
+  font-size: 1.24rem;
+  color: var(--pb-ink);
+}
+
+.pb-nav-link {
+  color: var(--pb-muted);
+  font-weight: 600;
+  font-size: 0.94rem;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--pb-radius-pill);
+  transition: color var(--pb-transition), background-color var(--pb-transition);
+}
+
+.pb-nav-link:hover,
+.pb-nav-link:focus {
+  color: var(--pb-ink);
+  background-color: rgba(25, 20, 58, 0.05);
+}
+
+.navbar-toggler {
+  border: 1px solid var(--pb-border);
+  border-radius: 14px;
+  padding: 0.4rem 0.65rem;
+  color: var(--pb-ink);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn-pb-coral {
+  background: var(--pb-coral-grad);
+  border: none;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.96rem;
+  padding: 0.75rem 1.55rem;
+  border-radius: var(--pb-radius-pill);
+  box-shadow: 0 10px 24px rgba(255, 92, 64, 0.28);
+  transition: transform var(--pb-transition), box-shadow var(--pb-transition), filter var(--pb-transition);
+}
+
+.btn-pb-coral:hover,
+.btn-pb-coral:focus {
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(255, 92, 64, 0.36);
+  filter: brightness(1.03);
+}
+
+.btn-pb-outline {
+  background: #FFFFFF;
+  border: 2px solid rgba(25, 20, 58, 0.14);
+  color: var(--pb-ink);
+  font-weight: 700;
+  font-size: 0.96rem;
+  padding: 0.7rem 1.55rem;
+  border-radius: var(--pb-radius-pill);
+  transition: transform var(--pb-transition), border-color var(--pb-transition), box-shadow var(--pb-transition);
+}
+
+.btn-pb-outline:hover,
+.btn-pb-outline:focus {
+  border-color: var(--pb-ink);
+  color: var(--pb-ink);
+  transform: translateY(-2px);
+  box-shadow: var(--pb-shadow-sm);
+}
+
+.btn-pb-text {
+  color: var(--pb-ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--pb-radius-pill);
+  text-decoration: none;
+  transition: background-color var(--pb-transition), color var(--pb-transition);
+}
+
+.btn-pb-text:hover,
+.btn-pb-text:focus {
+  background-color: rgba(25, 20, 58, 0.05);
+  color: var(--pb-coral);
+}
+
+.btn-pb-lg {
+  padding: 0.92rem 1.95rem;
+  font-size: 1.02rem;
+}
+
+/* ==========================================================================
+   Hero Section & Friendly Showcase Card
+   ========================================================================== */
+.pb-hero {
+  padding: 3.5rem 0 4rem;
+}
+
+.pb-hero-title {
+  font-size: clamp(2.2rem, 4.2vw, 3.35rem);
+  line-height: 1.12;
+  margin-bottom: 1.2rem;
+}
+
+.pb-highlight {
+  position: relative;
+  display: inline-block;
+  color: var(--pb-coral);
+}
+
+.pb-hero-subtitle {
+  font-size: 1.08rem;
+  color: var(--pb-muted);
+  max-width: 500px;
+  margin-bottom: 2rem;
+}
+
+.pb-showcase-art {
+  border-radius: var(--pb-radius-xl);
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid var(--pb-border);
+  box-shadow: var(--pb-shadow-sm);
+}
+
+/* ==========================================================================
+   Section Headings
+   ========================================================================== */
+.pb-section {
+  padding: 4.25rem 0;
+}
+
+.pb-section-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  margin-bottom: 0.65rem;
+}
+
+.pb-section-subtitle {
+  color: var(--pb-muted);
+  font-size: 1.04rem;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Friendly Feature Cards (Pastel Icon Tiles)
+   ========================================================================== */
+.pb-feature-card {
+  background: #FFFFFF;
+  border: 1px solid var(--pb-border);
+  border-radius: var(--pb-radius-lg);
+  padding: 1.9rem 1.7rem;
+  height: 100%;
+  box-shadow: var(--pb-shadow-sm);
+  transition: transform var(--pb-transition), box-shadow var(--pb-transition), border-color var(--pb-transition);
+}
+
+.pb-feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--pb-shadow-hover);
+  border-color: rgba(255, 92, 64, 0.3);
+}
+
+.pb-icon-tile {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  margin-bottom: 1.25rem;
+  transition: transform var(--pb-transition);
+}
+
+.pb-feature-card:hover .pb-icon-tile {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.pb-tone-coral { background: #FFF0EB; color: #E5482E; }
+.pb-tone-lilac { background: #F1ECFF; color: #6C4CE0; }
+.pb-tone-mint  { background: #E7F8F0; color: #148F5C; }
+.pb-tone-amber { background: #FFF6E0; color: #C97A00; }
+.pb-tone-sky   { background: #E8F4FF; color: #1B76D1; }
+.pb-tone-rose  { background: #FFEBF2; color: #D6336C; }
+
+.pb-feature-title {
+  font-size: 1.14rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.pb-feature-desc {
+  color: var(--pb-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   How It Works (Friendly 3-Step Journey)
+   ========================================================================== */
+.pb-step-card {
+  background: #FFFFFF;
+  border: 1px solid var(--pb-border);
+  border-radius: var(--pb-radius-lg);
+  padding: 2rem 1.75rem;
+  text-align: center;
+  height: 100%;
+  box-shadow: var(--pb-shadow-sm);
+  transition: transform var(--pb-transition), box-shadow var(--pb-transition);
+}
+
+.pb-step-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--pb-shadow-hover);
+}
+
+.pb-step-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--pb-coral-grad);
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  box-shadow: 0 10px 22px rgba(255, 92, 64, 0.28);
+}
+
+.pb-step-title {
+  font-size: 1.14rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.pb-step-desc {
+  color: var(--pb-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Security Highlight Card (Deep Royal Ink)
+   ========================================================================== */
+.pb-security-card {
+  background: linear-gradient(135deg, var(--pb-ink) 0%, var(--pb-ink-soft) 100%);
+  color: #FFFFFF;
+  border-radius: var(--pb-radius-xl);
+  padding: 3rem 2.75rem;
+  box-shadow: 0 24px 54px rgba(25, 20, 58, 0.2);
+}
+
+.pb-security-lock {
+  width: 74px;
+  height: 74px;
+  border-radius: 22px;
+  background: rgba(255, 92, 64, 0.18);
+  border: 1px solid rgba(255, 92, 64, 0.45);
+  color: #FF8770;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.pb-security-title {
+  color: #FFFFFF;
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  margin-bottom: 0.65rem;
+}
+
+.pb-security-desc {
+  color: #DCD9EE;
+  font-size: 1.02rem;
+}
+
+/* ==========================================================================
+   Final CTA Card
+   ========================================================================== */
+.pb-cta-card {
+  background: linear-gradient(135deg, #FFF0EB 0%, #F3EEFF 100%);
+  border: 1px solid var(--pb-border);
+  border-radius: var(--pb-radius-xl);
+  padding: 3.5rem 2rem;
+  text-align: center;
+  box-shadow: var(--pb-shadow-sm);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.pb-footer {
+  border-top: 1px solid var(--pb-border);
+  padding: 2.5rem 0;
+  margin-top: 1.5rem;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.pb-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #FFFFFF;
+  border: 1px solid var(--pb-border);
+  color: var(--pb-ink);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--pb-radius-pill);
+  transition: all var(--pb-transition);
+}
+
+.pb-github-link:hover,
+.pb-github-link:focus {
+  background: var(--pb-ink);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Subtle Scroll Fade-In
+   ========================================================================== */
+.js-enabled .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.js-enabled .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-enabled .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .pb-hero { padding: 2.25rem 0 2.75rem; }
+  .pb-section { padding: 3rem 0; }
+  .pb-security-card { padding: 2.25rem 1.75rem; }
+  .pb-nav-actions {
+    border-top: 1px solid var(--pb-border);
+    margin-top: 0.5rem;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .pb-hero-title { font-size: 2rem; }
+  .pb-hero-subtitle { font-size: 1rem; }
+  .pb-showcase-art { border-radius: 20px; }
+  .pb-feature-card,
+  .pb-step-card { padding: 1.55rem 1.35rem; }
+}
+
+@media (max-width: 575.98px) {
+  .pb-nav-wrap { padding: 0.6rem 0.65rem 0; }
+  .pb-navbar { border-radius: 18px; padding: 0.55rem 0.9rem; }
+  .pb-container { padding-left: 1rem; padding-right: 1rem; }
+  .pb-cta-actions .btn { flex: 1 1 140px; text-align: center; }
+  .pb-nav-actions .btn-pb-text,
+  .pb-nav-actions .btn-pb-coral { flex: 1 1 auto; text-align: center; }
+  .pb-security-card { padding: 1.85rem 1.25rem; border-radius: 22px; }
+  .pb-cta-card { padding: 2.35rem 1.25rem; border-radius: 22px; }
+}
