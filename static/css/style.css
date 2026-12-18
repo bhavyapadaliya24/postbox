@@ -26,12 +26,19 @@ html {
 }
 
 body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--pb-bg);
   color: var(--pb-ink);
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+main {
+  flex: 1 0 auto;
 }
 
 h1, h2, h3, h4, .pb-brand-text {
@@ -431,6 +438,7 @@ button:focus-visible {
 }
 
 .pb-auth-card {
+  width: 100%;
   max-width: 470px;
   margin: 0 auto;
   background: var(--pb-surface);
@@ -441,7 +449,7 @@ button:focus-visible {
 }
 
 .pb-auth-title {
-  font-size: clamp(1.6rem, 2.5vw, 1.95rem);
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
   margin-bottom: 0.45rem;
 }
 
@@ -463,7 +471,7 @@ button:focus-visible {
   border: 1px solid rgba(25, 20, 58, 0.14);
   border-radius: 14px;
   padding: 0.78rem 1rem;
-  font-size: 0.96rem;
+  font-size: 1rem;
   color: var(--pb-ink);
   transition: border-color var(--pb-transition), box-shadow var(--pb-transition), background-color var(--pb-transition);
 }
@@ -495,12 +503,17 @@ button:focus-visible {
 .pb-password-toggle {
   position: absolute;
   top: 50%;
-  right: 0.65rem;
+  right: 0.45rem;
   transform: translateY(-50%);
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: none;
   background: transparent;
   color: var(--pb-muted);
-  padding: 0.35rem 0.45rem;
+  padding: 0.35rem;
   border-radius: 10px;
   cursor: pointer;
   line-height: 1;
@@ -569,6 +582,7 @@ button:focus-visible {
 @media (max-width: 991.98px) {
   .pb-hero { padding: 2.25rem 0 2.75rem; }
   .pb-section { padding: 3rem 0; }
+  .pb-auth-section { padding: 2.5rem 0 3.5rem; }
   .pb-security-card { padding: 2.25rem 1.75rem; }
   .pb-nav-actions {
     border-top: 1px solid var(--pb-border);
@@ -583,6 +597,7 @@ button:focus-visible {
   .pb-showcase-art { border-radius: 20px; }
   .pb-feature-card,
   .pb-step-card { padding: 1.55rem 1.35rem; }
+  .pb-auth-card { padding: 2rem 1.6rem; }
 }
 
 @media (max-width: 575.98px) {
@@ -594,6 +609,6 @@ button:focus-visible {
   .pb-nav-actions .btn-pb-coral { flex: 1 1 auto; text-align: center; }
   .pb-security-card { padding: 1.85rem 1.25rem; border-radius: 22px; }
   .pb-cta-card { padding: 2.35rem 1.25rem; border-radius: 22px; }
-  .pb-auth-section { padding: 2rem 0 3rem; }
-  .pb-auth-card { padding: 1.75rem 1.25rem; border-radius: 22px; }
+  .pb-auth-section { padding: 1.75rem 0 2.75rem; }
+  .pb-auth-card { padding: 1.65rem 1.2rem; border-radius: 20px; }
 }
