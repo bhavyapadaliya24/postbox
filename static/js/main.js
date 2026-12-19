@@ -122,4 +122,27 @@
       }
     });
   }
+
+  // 6. Settings provider preset buttons (active providers only)
+  const presetBtns = document.querySelectorAll(".pb-preset-btn:not([disabled])");
+  const providerInput = document.getElementById("providerInput");
+  const hostInput = document.getElementById("smtp_host");
+  const portInput = document.getElementById("smtp_port");
+
+  if (presetBtns.length > 0 && hostInput && portInput) {
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const provider = btn.dataset.provider || "gmail";
+        const host = btn.dataset.host;
+        const port = btn.dataset.port;
+
+        if (providerInput) providerInput.value = provider;
+        if (host) hostInput.value = host;
+        if (port) portInput.value = port;
+      });
+    });
+  }
 })();

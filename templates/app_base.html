@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block app_shell %}
+  {% set current_tab = active_page | default('dashboard') %}
+
+  <div class="pb-dash-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="pbSidebarBackdrop" class="pb-sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="pbSidebar" class="pb-sidebar" aria-label="Workspace navigation">
+      <a class="pb-sidebar-brand" href="{{ url_for('dashboard') }}">
+        <span class="pb-sidebar-logo" aria-hidden="true">
+          <i class="bi bi-send-fill"></i>
+        </span>
+        <span class="pb-sidebar-brand-text">Post Box</span>
+      </a>
+
+      <nav class="pb-sidebar-nav">
+        <a
+          href="{{ url_for('dashboard') }}"
+          class="pb-sidebar-link {{ 'active' if current_tab == 'dashboard' }}"
+          {% if current_tab == 'dashboard' %}aria-current="page"{% endif %}
+          title="Dashboard"
+        >
+          <i class="bi bi-grid-fill" aria-hidden="true"></i>
+          <span class="pb-sidebar-label">Dashboard</span>
+        </a>
+        <a
+          href="{{ url_for('settings') }}"
+          class="pb-sidebar-link {{ 'active' if current_tab == 'settings' }}"
+          {% if current_tab == 'settings' %}aria-current="page"{% endif %}
+          title="Settings"
+        >
+          <i class="bi bi-gear-fill" aria-hidden="true"></i>
+          <span class="pb-sidebar-label">Settings</span>
+        </a>
+      </nav>
+
+      <div class="pb-sidebar-footer">
+        <div class="pb-sidebar-user">
+          <span class="pb-avatar" aria-hidden="true">
+            {{ user.name[:1] | upper }}
+          </span>
+          <div class="pb-sidebar-user-meta">
+            <div class="pb-user-name">{{ user.name }}</div>
+            <div class="pb-user-email">{{ user.email }}</div>
+          </div>
+        </div>
+        <a href="{{ url_for('logout') }}" class="pb-logout-btn" title="Logout">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span class="pb-logout-text">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="pb-dash-main">
+      {{ render_flashes() }}
+      {% block app_content %}{% endblock %}
+    </main>
+  </div>
+
+  {% block app_modals %}{% endblock %}
+{% endblock %}

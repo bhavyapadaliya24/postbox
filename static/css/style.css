@@ -1010,6 +1010,112 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
+   Settings Page
+   ========================================================================== */
+.pb-settings-card {
+  background: #FFFFFF;
+  border: 1px solid var(--pb-border);
+  border-radius: var(--pb-radius-lg);
+  padding: 1.85rem;
+  box-shadow: var(--pb-shadow-sm);
+}
+
+.pb-preset-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pb-preset-btn {
+  background: #F9FAFB;
+  border: 1px solid var(--pb-border);
+  color: var(--pb-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.48rem 1rem;
+  border-radius: var(--pb-radius-pill);
+  cursor: pointer;
+  min-height: 40px;
+  transition: background-color var(--pb-transition), color var(--pb-transition), border-color var(--pb-transition);
+}
+
+.pb-preset-btn:hover {
+  border-color: var(--pb-ink);
+}
+
+.pb-preset-btn.active {
+  background-color: var(--pb-ink);
+  border-color: var(--pb-ink);
+  color: #FFFFFF;
+}
+
+.pb-preset-soon {
+  opacity: 0.65;
+  cursor: not-allowed;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pb-preset-soon:hover {
+  border-color: var(--pb-border);
+}
+
+.pb-soon-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  background-color: #E5E7EB;
+  color: var(--pb-muted);
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--pb-radius-pill);
+}
+
+.pb-form-control[readonly] {
+  background-color: #F3F4F6;
+  color: var(--pb-muted);
+  cursor: default;
+}
+
+.pb-settings-guide {
+  background-color: var(--pb-mint-hero);
+  border: 1px solid #D7EFE6;
+  border-radius: var(--pb-radius-lg);
+  padding: 1.85rem;
+}
+
+.pb-guide-steps {
+  padding-left: 1.15rem;
+  margin: 0.9rem 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.93rem;
+  color: var(--pb-ink);
+}
+
+.pb-preset-ref {
+  background: #FFFFFF;
+  border: 1px solid #DCEEE7;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  font-size: 0.86rem;
+  color: var(--pb-muted);
+}
+
+.pb-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  border: 1px solid var(--pb-border);
+  border-radius: var(--pb-radius-pill);
+  padding: 0.42rem 0.95rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--pb-ink);
+}
+
+/* ==========================================================================
    Subtle Fade-In
    ========================================================================== */
 .js-enabled .reveal {
@@ -1204,4 +1310,7 @@ textarea:focus-visible {
   .pb-nav-actions .btn-pb-text,
   .pb-nav-actions .btn-pb-dark { flex: 1 1 auto; text-align: center; }
   .pb-cta-card { padding: 2.25rem 1.25rem; }
+  .pb-settings-card,
+  .pb-settings-guide { padding: 1.35rem 1.15rem; }
+  .pb-settings-actions .btn { width: 100%; }
 }

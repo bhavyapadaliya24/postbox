@@ -1,9 +1,10 @@
-{% extends "base.html" %}
+{% extends "app_base.html" %}
+{% set active_page = 'dashboard' %}
 
 {% block title %}Dashboard | Post Box{% endblock %}
 {% block meta_description %}Post Box Dashboard: track your sent emails, check connection status, and compose new messages.{% endblock %}
 
-{% block app_shell %}
+{% block app_content %}
   {# Sample data fallbacks so template stays backend-friendly even without explicit context #}
   {% set dash_stats = stats if stats is defined else {
     "sent_today": "12 / 500",
@@ -15,189 +16,135 @@
   } %}
   {% set message_list = emails if emails is defined else [] %}
 
-  <div class="pb-dash-shell">
-    <!-- Mobile Drawer Backdrop -->
-    <div id="pbSidebarBackdrop" class="pb-sidebar-backdrop" aria-hidden="true"></div>
-
-    <!-- Navy Sidebar -->
-    <aside id="pbSidebar" class="pb-sidebar" aria-label="Dashboard navigation">
-      <a class="pb-sidebar-brand" href="{{ url_for('home') }}">
-        <span class="pb-sidebar-logo" aria-hidden="true">
-          <i class="bi bi-send-fill"></i>
-        </span>
-        <span class="pb-sidebar-brand-text">Post Box</span>
-      </a>
-
-      <nav class="pb-sidebar-nav">
-        <a
-          href="{{ url_for('dashboard') }}"
-          class="pb-sidebar-link active"
-          aria-current="page"
-          title="Dashboard"
-        >
-          <i class="bi bi-grid-fill" aria-hidden="true"></i>
-          <span class="pb-sidebar-label">Dashboard</span>
-        </a>
-        <a
-          href="#settings"
-          class="pb-sidebar-link"
-          title="Settings"
-        >
-          <i class="bi bi-gear-fill" aria-hidden="true"></i>
-          <span class="pb-sidebar-label">Settings</span>
-        </a>
-      </nav>
-
-      <div class="pb-sidebar-footer">
-        <div class="pb-sidebar-user">
-          <span class="pb-avatar" aria-hidden="true">
-            {{ user.name[:1] | upper }}
-          </span>
-          <div class="pb-sidebar-user-meta">
-            <div class="pb-user-name">{{ user.name }}</div>
-            <div class="pb-user-email">{{ user.email }}</div>
-          </div>
-        </div>
-        <a href="{{ url_for('logout') }}" class="pb-logout-btn" title="Logout">
-          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-          <span class="pb-logout-text">Logout</span>
-        </a>
+  <!-- Top Bar -->
+  <header class="pb-dash-topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button
+        type="button"
+        id="pbSidebarToggle"
+        class="pb-mobile-menu-btn d-md-none"
+        aria-label="Open navigation menu"
+        aria-controls="pbSidebar"
+        aria-expanded="false"
+      >
+        <i class="bi bi-list fs-4" aria-hidden="true"></i>
+      </button>
+      <div>
+        <h1 class="pb-dash-title">Dashboard</h1>
+        <p class="pb-dash-greeting">Hello, {{ user.name }}</p>
       </div>
-    </aside>
+    </div>
 
-    <!-- Main Dashboard Content -->
-    <main class="pb-dash-main">
-      {{ render_flashes() }}
+    <button
+      type="button"
+      class="btn btn-pb-dark pb-new-email-btn"
+      data-bs-toggle="modal"
+      data-bs-target="#composeModal"
+    >
+      <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
+      <span>New email</span>
+    </button>
+  </header>
 
-      <!-- Top Bar -->
-      <header class="pb-dash-topbar">
-        <div class="d-flex align-items-center gap-3">
-          <button
-            type="button"
-            id="pbSidebarToggle"
-            class="pb-mobile-menu-btn d-md-none"
-            aria-label="Open navigation menu"
-            aria-controls="pbSidebar"
-            aria-expanded="false"
-          >
-            <i class="bi bi-list fs-4" aria-hidden="true"></i>
-          </button>
-          <div>
-            <h1 class="pb-dash-title">Dashboard</h1>
-            <p class="pb-dash-greeting">Hello, {{ user.name }}</p>
+  <!-- 3 Stat Cards -->
+  <section aria-label="Account summary" class="mb-4">
+    <div class="row g-3 g-lg-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="pb-stat-card">
+          <div class="pb-stat-label">Sent today</div>
+          <div class="pb-stat-value">{{ dash_stats.sent_today }}</div>
+          <div class="pb-stat-sub mt-1">Daily sending limit</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="pb-stat-card">
+          <div class="pb-stat-label">Delivery rate</div>
+          <div class="pb-stat-value">{{ dash_stats.delivery_rate }}</div>
+          <div class="pb-stat-sub mt-1">Last 30 days</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-12 col-lg-4">
+        <div class="pb-stat-card {{ 'pb-stat-mint' if conn.connected }}">
+          <div class="pb-stat-label">Connection status</div>
+          <div class="pb-conn-row mt-1">
+            {% if conn.connected %}
+              <span class="pb-dot pb-dot-green" aria-hidden="true"></span>
+              <span>{{ conn.label }}</span>
+            {% else %}
+              <span class="pb-dot pb-dot-red" aria-hidden="true"></span>
+              <span>Set up app password</span>
+            {% endif %}
+          </div>
+          <div class="pb-stat-sub mt-2">
+            {% if conn.connected %}
+              Ready to send via app password
+            {% else %}
+              <a href="{{ url_for('settings') }}" class="pb-auth-link">Connect your account in Settings</a>
+            {% endif %}
           </div>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <button
-          type="button"
-          class="btn btn-pb-dark pb-new-email-btn"
-          data-bs-toggle="modal"
-          data-bs-target="#composeModal"
-        >
-          <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
-          <span>New email</span>
-        </button>
-      </header>
+  <!-- Message Stream Card -->
+  <section aria-label="Message stream">
+    <div class="pb-stream-card">
+      <div class="pb-stream-header">
+        <h2 class="pb-stream-title">Message stream</h2>
+        <span class="small fw-semibold" style="color: var(--pb-muted);">
+          {{ message_list | length }} {{ 'email' if (message_list | length) == 1 else 'emails' }}
+        </span>
+      </div>
 
-      <!-- 3 Stat Cards -->
-      <section aria-label="Account summary" class="mb-4">
-        <div class="row g-3 g-lg-4">
-          <div class="col-12 col-md-6 col-lg-4">
-            <div class="pb-stat-card">
-              <div class="pb-stat-label">Sent today</div>
-              <div class="pb-stat-value">{{ dash_stats.sent_today }}</div>
-              <div class="pb-stat-sub mt-1">Daily sending limit</div>
-            </div>
+      {% if message_list %}
+        <table class="pb-stream-table">
+          <thead>
+            <tr>
+              <th scope="col">Recipient</th>
+              <th scope="col">Subject</th>
+              <th scope="col">Status</th>
+              <th scope="col">Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in message_list %}
+              <tr>
+                <td data-label="Recipient" class="fw-semibold">{{ item.recipient }}</td>
+                <td data-label="Subject">{{ item.subject }}</td>
+                <td data-label="Status">
+                  <div>
+                    {% if item.status == 'Sent' %}
+                      <span class="pb-status-badge pb-status-sent">Sent</span>
+                    {% else %}
+                      <span class="pb-status-badge pb-status-failed">Failed</span>
+                      {% if item.error %}
+                        <div class="pb-row-error">{{ item.error }}</div>
+                      {% endif %}
+                    {% endif %}
+                  </div>
+                </td>
+                <td data-label="Time" style="color: var(--pb-muted);">{{ item.time }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="pb-empty-state">
+          <div class="pb-empty-icon" aria-hidden="true">
+            <i class="bi bi-inbox"></i>
           </div>
-
-          <div class="col-12 col-md-6 col-lg-4">
-            <div class="pb-stat-card">
-              <div class="pb-stat-label">Delivery rate</div>
-              <div class="pb-stat-value">{{ dash_stats.delivery_rate }}</div>
-              <div class="pb-stat-sub mt-1">Last 30 days</div>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-12 col-lg-4">
-            <div class="pb-stat-card {{ 'pb-stat-mint' if conn.connected }}">
-              <div class="pb-stat-label">Connection status</div>
-              <div class="pb-conn-row mt-1">
-                {% if conn.connected %}
-                  <span class="pb-dot pb-dot-green" aria-hidden="true"></span>
-                  <span>{{ conn.label }}</span>
-                {% else %}
-                  <span class="pb-dot pb-dot-red" aria-hidden="true"></span>
-                  <span>Set up app password</span>
-                {% endif %}
-              </div>
-              <div class="pb-stat-sub mt-2">
-                {% if conn.connected %}
-                  Ready to send via app password
-                {% else %}
-                  Connect your account in Settings
-                {% endif %}
-              </div>
-            </div>
-          </div>
+          <p class="fw-semibold mb-1" style="color: var(--pb-ink);">No emails sent yet</p>
+          <p class="small mb-0">Click New email to compose and send your first message.</p>
         </div>
-      </section>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
 
-      <!-- Message Stream Card -->
-      <section aria-label="Message stream">
-        <div class="pb-stream-card">
-          <div class="pb-stream-header">
-            <h2 class="pb-stream-title">Message stream</h2>
-            <span class="small fw-semibold" style="color: var(--pb-muted);">
-              {{ message_list | length }} {{ 'email' if (message_list | length) == 1 else 'emails' }}
-            </span>
-          </div>
-
-          {% if message_list %}
-            <table class="pb-stream-table">
-              <thead>
-                <tr>
-                  <th scope="col">Recipient</th>
-                  <th scope="col">Subject</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Time</th>
-                </tr>
-              </thead>
-              <tbody>
-                {% for item in message_list %}
-                  <tr>
-                    <td data-label="Recipient" class="fw-semibold">{{ item.recipient }}</td>
-                    <td data-label="Subject">{{ item.subject }}</td>
-                    <td data-label="Status">
-                      <div>
-                        {% if item.status == 'Sent' %}
-                          <span class="pb-status-badge pb-status-sent">Sent</span>
-                        {% else %}
-                          <span class="pb-status-badge pb-status-failed">Failed</span>
-                          {% if item.error %}
-                            <div class="pb-row-error">{{ item.error }}</div>
-                          {% endif %}
-                        {% endif %}
-                      </div>
-                    </td>
-                    <td data-label="Time" style="color: var(--pb-muted);">{{ item.time }}</td>
-                  </tr>
-                {% endfor %}
-              </tbody>
-            </table>
-          {% else %}
-            <div class="pb-empty-state">
-              <div class="pb-empty-icon" aria-hidden="true">
-                <i class="bi bi-inbox"></i>
-              </div>
-              <p class="fw-semibold mb-1" style="color: var(--pb-navy);">No emails sent yet</p>
-              <p class="small mb-0">Click New email to compose and send your first message.</p>
-            </div>
-          {% endif %}
-        </div>
-      </section>
-    </main>
-  </div>
-
+{% block app_modals %}
   <!-- Compose Email Modal -->
   <div
     class="modal fade"

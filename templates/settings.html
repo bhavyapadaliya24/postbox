@@ -1,0 +1,232 @@
+{% extends "app_base.html" %}
+{% set active_page = 'settings' %}
+
+{% block title %}Settings | Post Box{% endblock %}
+{% block meta_description %}Connect your Gmail account with an encrypted app password in Post Box Settings.{% endblock %}
+
+{% block app_content %}
+  {% set form_data = account if account is defined and account else {} %}
+  {% set conn = connection if connection is defined else {"connected": false, "label": "Not connected yet"} %}
+  {% set field_errors = errors if errors is defined and errors else {} %}
+
+  {% set current_host = request.form.get('smtp_host', form_data.get('smtp_host', 'smtp.gmail.com')) %}
+  {% set current_port = request.form.get('smtp_port', form_data.get('smtp_port', 587)) %}
+  {% set active_provider = request.form.get('provider', form_data.get('provider', 'gmail')) %}
+
+  <!-- Top Bar -->
+  <header class="pb-dash-topbar flex-wrap">
+    <div class="d-flex align-items-center gap-3">
+      <button
+        type="button"
+        id="pbSidebarToggle"
+        class="pb-mobile-menu-btn d-md-none"
+        aria-label="Open navigation menu"
+        aria-controls="pbSidebar"
+        aria-expanded="false"
+      >
+        <i class="bi bi-list fs-4" aria-hidden="true"></i>
+      </button>
+      <div>
+        <h1 class="pb-dash-title">Settings</h1>
+        <p class="pb-dash-greeting">Connect your Gmail account using an app password.</p>
+      </div>
+    </div>
+
+    <div class="pb-status-pill">
+      {% if conn.connected %}
+        <span class="pb-dot pb-dot-green" aria-hidden="true"></span>
+        <span>{{ conn.label }}</span>
+      {% else %}
+        <span class="pb-dot pb-dot-red" aria-hidden="true"></span>
+        <span>{{ conn.label }}</span>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="row g-4 align-items-start">
+    <!-- Email & App Password Form -->
+    <div class="col-12 col-lg-7">
+      <div class="pb-settings-card">
+        <h2 class="fs-5 mb-1">Sender account</h2>
+        <p class="small mb-4" style="color: var(--pb-muted);">
+          Gmail is ready to use now. Support for Outlook and Yahoo will be added in future updates.
+        </p>
+
+        <!-- Provider Selection -->
+        <div class="mb-4">
+          <div class="form-label pb-form-label">Email provider</div>
+          <div class="pb-preset-group" role="group" aria-label="Email provider options">
+            <button
+              type="button"
+              class="pb-preset-btn active"
+              data-provider="gmail"
+              data-host="smtp.gmail.com"
+              data-port="587"
+            >
+              <i class="bi bi-envelope-at-fill me-1" aria-hidden="true"></i>
+              Gmail
+            </button>
+            <button
+              type="button"
+              class="pb-preset-btn pb-preset-soon"
+              disabled
+              aria-disabled="true"
+              title="Outlook support coming soon"
+            >
+              Outlook
+              <span class="pb-soon-tag">Coming soon</span>
+            </button>
+            <button
+              type="button"
+              class="pb-preset-btn pb-preset-soon"
+              disabled
+              aria-disabled="true"
+              title="Yahoo support coming soon"
+            >
+              Yahoo
+              <span class="pb-soon-tag">Coming soon</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="settingsForm" method="POST" action="{{ url_for('settings') }}">
+          {% if csrf_token is defined %}
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% endif %}
+          <input type="hidden" id="providerInput" name="provider" value="gmail">
+
+          <!-- Sender Email -->
+          <div class="mb-3">
+            <label for="email" class="form-label pb-form-label">Gmail address</label>
+            <input
+              type="email"
+              class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('email') }}"
+              id="email"
+              name="email"
+              placeholder="you@gmail.com"
+              autocomplete="email"
+              value="{{ request.form.get('email', form_data.get('email', '')) }}"
+              required
+            >
+            {% if field_errors.get('email') %}
+              <div class="invalid-feedback d-block">{{ field_errors.get('email') }}</div>
+            {% endif %}
+          </div>
+
+          <!-- App Password -->
+          <div class="mb-3">
+            <label for="app_password" class="form-label pb-form-label">Gmail app password</label>
+            <div class="pb-password-wrap">
+              <input
+                type="password"
+                class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('app_password') }}"
+                id="app_password"
+                name="app_password"
+                placeholder="{{ 'Enter new app password to update' if form_data.get('email') else 'Enter your 16-character Gmail app password' }}"
+                autocomplete="off"
+                aria-describedby="appPasswordHint"
+                {% if not form_data.get('email') %}required{% endif %}
+              >
+              <button
+                type="button"
+                class="pb-password-toggle"
+                data-toggle-password="app_password"
+                aria-label="Show app password"
+              >
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div id="appPasswordHint" class="form-text small" style="color: var(--pb-muted);">
+              Spaces are stripped automatically. Your app password is encrypted before saving.
+            </div>
+            {% if field_errors.get('app_password') %}
+              <div class="invalid-feedback d-block">{{ field_errors.get('app_password') }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Host & Port (Gmail preset) -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-8">
+              <label for="smtp_host" class="form-label pb-form-label">SMTP host</label>
+              <input
+                type="text"
+                class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('smtp_host') }}"
+                id="smtp_host"
+                name="smtp_host"
+                value="{{ current_host }}"
+                readonly
+                required
+              >
+              {% if field_errors.get('smtp_host') %}
+                <div class="invalid-feedback d-block">{{ field_errors.get('smtp_host') }}</div>
+              {% endif %}
+            </div>
+
+            <div class="col-12 col-sm-4">
+              <label for="smtp_port" class="form-label pb-form-label">Port</label>
+              <input
+                type="number"
+                class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('smtp_port') }}"
+                id="smtp_port"
+                name="smtp_port"
+                value="{{ current_port }}"
+                readonly
+                required
+              >
+              {% if field_errors.get('smtp_port') %}
+                <div class="invalid-feedback d-block">{{ field_errors.get('smtp_port') }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Backend-friendly dual submit actions -->
+          <div class="d-flex flex-wrap gap-3 pb-settings-actions">
+            <button type="submit" name="action" value="save" class="btn btn-pb-dark">
+              <i class="bi bi-check2-circle me-1" aria-hidden="true"></i>
+              Save Settings
+            </button>
+            <button type="submit" name="action" value="test" class="btn btn-pb-outline">
+              <i class="bi bi-plug-fill me-1" aria-hidden="true"></i>
+              Test Connection
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Helpful Gmail App Password Guide -->
+    <div class="col-12 col-lg-5">
+      <div class="pb-settings-guide">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <i class="bi bi-shield-lock-fill fs-5" aria-hidden="true"></i>
+          <h2 class="fs-5 mb-0">How to get a Gmail app password</h2>
+        </div>
+        <p class="small mb-0" style="color: var(--pb-muted);">
+          Never enter your normal Google password. Generate a dedicated app password for Post Box:
+        </p>
+
+        <ol class="pb-guide-steps">
+          <li>Open your Google Account and go to <strong>Security</strong>.</li>
+          <li>Make sure <strong>2-Step Verification</strong> is turned on.</li>
+          <li>Search for <strong>App passwords</strong>, create one named <strong>Post Box</strong>, and paste it here.</li>
+        </ol>
+
+        <div class="pb-preset-ref">
+          <div class="fw-semibold mb-2" style="color: var(--pb-ink);">Provider status</div>
+          <div class="d-flex justify-content-between py-1 border-bottom">
+            <span class="fw-semibold" style="color: var(--pb-ink);">Gmail (smtp.gmail.com : 587)</span>
+            <span class="text-success fw-semibold">Active</span>
+          </div>
+          <div class="d-flex justify-content-between py-1 border-bottom">
+            <span>Outlook</span>
+            <span>Coming soon</span>
+          </div>
+          <div class="d-flex justify-content-between pt-1">
+            <span>Yahoo</span>
+            <span>Coming soon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
