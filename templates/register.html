@@ -22,21 +22,21 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           {% endif %}
 
-          <!-- Full Name -->
+          <!-- Username -->
           <div class="mb-3">
-            <label for="full_name" class="form-label pb-form-label">Full name</label>
+            <label for="username" class="form-label pb-form-label">Username</label>
             <input
               type="text"
-              class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('full_name') }}"
-              id="full_name"
-              name="full_name"
-              placeholder="Bhavya Padaliya"
-              autocomplete="name"
-              value="{{ request.form.get('full_name', '') }}"
+              class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('username') }}"
+              id="username"
+              name="username"
+              placeholder="Username"
+              autocomplete="username"
+              value="{{ request.form.get('username', '') }}"
               required
             >
-            {% if field_errors.get('full_name') %}
-              <div class="invalid-feedback d-block">{{ field_errors.get('full_name') }}</div>
+            {% if field_errors.get('username') %}
+              <div class="invalid-feedback d-block">{{ field_errors.get('username') }}</div>
             {% endif %}
           </div>
 

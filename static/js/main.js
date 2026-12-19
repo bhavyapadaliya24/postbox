@@ -1,6 +1,6 @@
 /**
- * Post Box: Friendly Landing & Auth Interactions
- * Handles subtle fade-in on scroll, mobile nav collapse, and password toggles.
+ * Post Box: Minimal Client Interactions
+ * Scroll reveal, mobile nav/drawer, password toggles, and form validation.
  */
 (function () {
   "use strict";
@@ -19,14 +19,14 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -20px 0px" }
     );
     revealItems.forEach((el) => observer.observe(el));
   } else {
     revealItems.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // 2. Auto-collapse mobile navbar on anchor navigation
+  // 2. Auto-collapse mobile public navbar on anchor navigation
   const navbarCollapse = document.getElementById("postboxNavbar");
   if (navbarCollapse && window.bootstrap) {
     navbarCollapse.querySelectorAll("a[href*='#']").forEach((link) => {
@@ -38,7 +38,40 @@
     });
   }
 
-  // 3. Password visibility toggles on auth forms
+  // 3. Dashboard mobile sidebar drawer
+  const sidebar = document.getElementById("pbSidebar");
+  const sidebarBackdrop = document.getElementById("pbSidebarBackdrop");
+  const sidebarToggle = document.getElementById("pbSidebarToggle");
+
+  if (sidebar && sidebarBackdrop && sidebarToggle) {
+    const setDrawer = (open) => {
+      sidebar.classList.toggle("is-open", open);
+      sidebarBackdrop.classList.toggle("is-open", open);
+      sidebarToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+
+    sidebarToggle.addEventListener("click", () => {
+      setDrawer(!sidebar.classList.contains("is-open"));
+    });
+
+    sidebarBackdrop.addEventListener("click", () => setDrawer(false));
+
+    sidebar.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth < 768) {
+          setDrawer(false);
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && sidebar.classList.contains("is-open")) {
+        setDrawer(false);
+      }
+    });
+  }
+
+  // 4. Password visibility toggles on auth forms
   document.querySelectorAll("[data-toggle-password]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetId = btn.getAttribute("data-toggle-password");
@@ -56,7 +89,7 @@
     });
   });
 
-  // 4. Client-side confirm password match check on Register form
+  // 5. Client-side confirm password match check on Register form
   const registerForm = document.getElementById("registerForm");
   const passwordInput = document.getElementById("password");
   const confirmInput = document.getElementById("confirm_password");

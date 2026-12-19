@@ -3,40 +3,39 @@
 {% block title %}Post Box | Send emails from your own account, simply and securely{% endblock %}
 
 {% block content %}
-  {# Structured template lists so future Flask routes can easily pass or customize items #}
   {% set features = [
     {
-      "tone": "pb-tone-coral",
+      "pastel": "pb-pastel-butter",
       "icon": "bi-envelope-at-fill",
       "title": "Use your own email",
       "description": "Send directly from your existing Gmail, Outlook, or Yahoo account with no new email address needed."
     },
     {
-      "tone": "pb-tone-lilac",
+      "pastel": "pb-pastel-blush",
       "icon": "bi-shield-lock-fill",
       "title": "Encrypted app passwords",
       "description": "Your app password is locked away with encryption and never saved as readable text."
     },
     {
-      "tone": "pb-tone-mint",
+      "pastel": "pb-pastel-mint",
       "icon": "bi-lightning-charge-fill",
       "title": "Compose and send in seconds",
       "description": "Write your message in a calm, clutter-free screen and send it right away."
     },
     {
-      "tone": "pb-tone-amber",
+      "pastel": "pb-pastel-sky",
       "icon": "bi-clock-history",
       "title": "Send history and status tracking",
       "description": "See every email you sent and check whether it was delivered, all in one place."
     },
     {
-      "tone": "pb-tone-sky",
+      "pastel": "pb-pastel-lilac",
       "icon": "bi-plug-fill",
       "title": "Test your connection before sending",
       "description": "Make sure your email account is connected properly with a quick one-click check."
     },
     {
-      "tone": "pb-tone-rose",
+      "pastel": "pb-pastel-white",
       "icon": "bi-person-check-fill",
       "title": "Secure user accounts",
       "description": "Your own private sign-in keeps your connected email details and history just for you."
@@ -61,66 +60,69 @@
     }
   ] %}
 
-  <!-- 1. Hero Section -->
-  <section class="pb-hero">
+  <!-- 1. Hero Section (Clean Framed Split Card) -->
+  <section class="pb-hero pt-2">
     <div class="pb-container">
-      <div class="row align-items-center gy-5">
-        <div class="col-lg-6">
-          <h1 class="pb-hero-title">
-            Send emails from your own account,
-            <span class="pb-highlight">simply and securely</span>
-          </h1>
-
-          <p class="pb-hero-subtitle">
-            Connect your Gmail, Outlook, or Yahoo account using a safe app password. Write emails, test your connection, and track what you send in one clean place.
-          </p>
-
-          <div class="d-flex flex-wrap gap-3 pb-cta-actions">
-            <a href="{{ url_for('register') }}" class="btn btn-pb-coral btn-pb-lg">
-              Get Started
-              <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
-            </a>
-            <a href="{{ url_for('login') }}" class="btn btn-pb-outline btn-pb-lg">
-              Login
-            </a>
+      <div class="pb-hero-card">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-6">
+            <h1 class="pb-hero-title">
+              Send emails from your own account,
+              <span class="pb-hero-accent">simply and securely</span>
+            </h1>
+            <p class="pb-hero-subtitle">
+              Connect your Gmail, Outlook, or Yahoo account using a safe app password. Write emails, check your connection, and track what you send in one clean place.
+            </p>
+            <div class="d-flex flex-wrap gap-3 pb-cta-actions">
+              <a href="{{ url_for('register') }}" class="btn btn-pb-coral btn-pb-lg">
+                Get Started
+                <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+              </a>
+              <a href="{{ url_for('login') }}" class="btn btn-pb-outline btn-pb-lg">
+                Login
+              </a>
+            </div>
           </div>
-        </div>
 
-        <!-- Friendly Illustration -->
-        <div class="col-lg-6">
-          <div class="pb-showcase-art">
-            <img
-              src="{{ url_for('static', filename='img/hero-illustration.svg') }}"
-              alt="Friendly flat illustration of a smiling person at a laptop sending emails with floating envelopes and a flying paper plane"
-              class="img-fluid w-100"
-              width="500"
-              height="380"
-            >
+          <div class="col-lg-6">
+            <div class="pb-hero-art">
+              <img
+                src="{{ url_for('static', filename='img/hero-illustration.svg') }}"
+                alt="Flat vector illustration of a person at a laptop sending emails with floating envelopes, a soaring paper plane, and a lock badge"
+                class="img-fluid w-100"
+                width="500"
+                height="380"
+              >
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Features Section -->
+  <!-- 2. Features Section (Pastel Bento Grid) -->
   <section id="features" class="pb-section">
     <div class="pb-container">
-      <div class="text-center mb-5 reveal">
-        <h2 class="pb-section-title">Everything you need, nothing confusing</h2>
-        <p class="pb-section-subtitle">
-          Built to make sending emails from your own inbox feel effortless and safe.
-        </p>
+      <div class="row align-items-end gy-3 mb-4 pb-2 reveal">
+        <div class="col-lg-6">
+          <h2 class="pb-section-title">Everything you need to send with confidence</h2>
+        </div>
+        <div class="col-lg-6">
+          <p class="pb-section-subtitle ms-lg-auto mb-0">
+            Designed to keep email sending simple, fast, and private without confusing setup.
+          </p>
+        </div>
       </div>
 
       <div class="row g-4">
         {% for feature in features %}
           <div class="col-12 col-md-6 col-lg-4 reveal">
-            <article class="pb-feature-card">
-              <div class="pb-icon-tile {{ feature.tone }}" aria-hidden="true">
+            <article class="pb-bento-card {{ feature.pastel }}">
+              <div class="pb-card-icon" aria-hidden="true">
                 <i class="bi {{ feature.icon }}"></i>
               </div>
-              <h3 class="pb-feature-title">{{ feature.title }}</h3>
-              <p class="pb-feature-desc">{{ feature.description }}</p>
+              <h3 class="pb-card-title">{{ feature.title }}</h3>
+              <p class="pb-card-desc">{{ feature.description }}</p>
             </article>
           </div>
         {% endfor %}
@@ -132,9 +134,9 @@
   <section id="how-it-works" class="pb-section pt-2">
     <div class="pb-container">
       <div class="text-center mb-5 reveal">
-        <h2 class="pb-section-title">Ready in three easy steps</h2>
-        <p class="pb-section-subtitle">
-          No complicated settings. Just connect your email once and start sending.
+        <h2 class="pb-section-title">How Post Box works</h2>
+        <p class="pb-section-subtitle mx-auto">
+          No complicated settings. Connect your email once and start sending in three easy steps.
         </p>
       </div>
 
@@ -143,8 +145,8 @@
           <div class="col-12 col-md-4 reveal">
             <div class="pb-step-card">
               <div class="pb-step-circle" aria-hidden="true">{{ step.number }}</div>
-              <h3 class="pb-step-title">{{ step.title }}</h3>
-              <p class="pb-step-desc">{{ step.description }}</p>
+              <h3 class="pb-card-title">{{ step.title }}</h3>
+              <p class="pb-card-desc">{{ step.description }}</p>
             </div>
           </div>
         {% endfor %}
@@ -178,7 +180,7 @@
     <div class="pb-container">
       <div class="pb-cta-card reveal">
         <h2 class="pb-section-title mb-2">Ready to start sending?</h2>
-        <p class="pb-section-subtitle mb-4">
+        <p class="pb-section-subtitle mx-auto mb-4">
           Create your account in under a minute and send your first email from your own inbox.
         </p>
         <div class="d-flex flex-wrap justify-content-center gap-3 pb-cta-actions">

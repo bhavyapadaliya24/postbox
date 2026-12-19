@@ -28,21 +28,21 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           {% endif %}
 
-          <!-- Email Address -->
+          <!-- Username or Email Address -->
           <div class="mb-3">
-            <label for="email" class="form-label pb-form-label">Email address</label>
+            <label for="identifier" class="form-label pb-form-label">Username or email</label>
             <input
-              type="email"
-              class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('email') }}"
-              id="email"
-              name="email"
-              placeholder="you@example.com"
-              autocomplete="email"
-              value="{{ request.form.get('email', '') }}"
+              type="text"
+              class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('identifier') or field_errors.get('email') }}"
+              id="identifier"
+              name="identifier"
+              placeholder="Username or you@example.com"
+              autocomplete="username"
+              value="{{ request.form.get('identifier', request.form.get('email', '')) }}"
               required
             >
-            {% if field_errors.get('email') %}
-              <div class="invalid-feedback d-block">{{ field_errors.get('email') }}</div>
+            {% if field_errors.get('identifier') or field_errors.get('email') %}
+              <div class="invalid-feedback d-block">{{ field_errors.get('identifier') or field_errors.get('email') }}</div>
             {% endif %}
           </div>
 
