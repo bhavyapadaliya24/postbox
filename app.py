@@ -1,11 +1,15 @@
 import os
 from flask import Flask, flash, redirect, render_template, request, session, url_for
-from sqlalchemy import or_
+from sqlalchemy import func, or_
+from sqlalchemy.exc import IntegrityError
 from models import User, db
 
 app = Flask(__name__)
+os.makedirs(app.instance_path, exist_ok=True)
+default_db_path = os.path.join(app.instance_path, "postbox.db")
+
 app.secret_key = os.environ.get("SECRET_KEY", "postbox-dev-secret-key")
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "sqlite:///postbox.db")
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", f"sqlite:///{default_db_path}")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
@@ -13,13 +17,30 @@ with app.app_context():
     db.create_all()
 
 
+def _current_user():
+    """Return the signed-in User from session, clearing stale sessions."""
+    user_id = session.get("user_id")
+    if not user_id:
+        return None
+    user = db.session.get(User, user_id)
+    if not user:
+        session.clear()
+        return None
+    return user
+
+
 @app.route("/")
 def home():
+    if _current_user():
+        return redirect(url_for("dashboard"))
     return render_template("index.html")
 
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    if _current_user():
+        return redirect(url_for("dashboard"))
+
     if request.method == "POST":
         identifier = (
             request.form.get("identifier")
@@ -37,6 +58,14 @@ def login():
         user = User.query.filter(
             or_(User.email == identifier, User.name == identifier)
         ).first()
+        if not user:
+            lower_id = identifier.lower()
+            user = User.query.filter(
+                or_(
+                    func.lower(User.email) == lower_id,
+                    func.lower(User.name) == lower_id,
+                )
+            ).first()
 
         if not user or not user.check_password(password):
             flash("Invalid username, email, or password!", "error")
@@ -53,9 +82,12 @@ def login():
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
+    if _current_user():
+        return redirect(url_for("dashboard"))
+
     if request.method == "POST":
         username = request.form.get("username", "").strip()
-        email = request.form.get("email", "").strip()
+        email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
         confirm_password = request.form.get("confirm_password", "")
 
@@ -63,24 +95,33 @@ def register():
             flash("All fields are required!", "error")
             return render_template("register.html")
 
+        if len(password) < 8:
+            flash("Password must be at least 8 characters.", "error")
+            return render_template("register.html")
+
         if password != confirm_password:
             flash("Passwords do not match!", "error")
             return render_template("register.html")
 
-        existing_user = User.query.filter_by(email=email).first()
+        existing_user = User.query.filter(func.lower(User.email) == email).first()
         if existing_user:
             flash("Email already registered!", "error")
             return render_template("register.html")
 
-        existing_username = User.query.filter_by(name=username).first()
+        existing_username = User.query.filter(func.lower(User.name) == username.lower()).first()
         if existing_username:
             flash("Username already taken!", "error")
             return render_template("register.html")
 
         new_user = User(name=username, email=email)
         new_user.set_password(password)
-        db.session.add(new_user)
-        db.session.commit()
+        try:
+            db.session.add(new_user)
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            flash("That username or email is already registered.", "error")
+            return render_template("register.html")
 
         flash("Registration successful! Please login.", "success")
         return redirect(url_for("login"))
@@ -89,15 +130,9 @@ def register():
 
 @app.route("/dashboard", methods=["GET", "POST"])
 def dashboard():
-    user_id = session.get("user_id")
-    if not user_id:
-        flash("Please login to view your dashboard.", "error")
-        return redirect(url_for("login"))
-
-    user = db.session.get(User, user_id)
+    user = _current_user()
     if not user:
-        session.clear()
-        flash("Session expired. Please login again.", "error")
+        flash("Please login to view your dashboard.", "error")
         return redirect(url_for("login"))
 
     if request.method == "POST":
@@ -158,6 +193,24 @@ def dashboard():
         connection=connection,
         emails=emails,
     )
+
+
+@app.route("/settings", methods=["GET", "POST"])
+def settings():
+    user = _current_user()
+    if not user:
+        flash("Please login to view your settings.", "error")
+        return redirect(url_for("login"))
+
+    if request.method == "POST":
+        action = request.form.get("action", "save")
+        if action == "test":
+            flash("Connection test will be connected in the backend step.", "info")
+        else:
+            flash("Settings saving will be connected in the backend step.", "info")
+        return render_template("settings.html", user=user)
+
+    return render_template("settings.html", user=user)
 
 
 @app.route("/logout")
