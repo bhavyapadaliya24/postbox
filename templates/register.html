@@ -2,6 +2,7 @@
 
 {% block title %}Create Account | Post Box{% endblock %}
 {% block meta_description %}Create your Post Box account and start sending emails from your own inbox simply and securely.{% endblock %}
+{% block body_class %}pb-page-soft{% endblock %}
 
 {% block content %}
   {% set field_errors = errors if errors is defined and errors else {} %}
@@ -17,7 +18,6 @@
         </div>
 
         <form id="registerForm" action="{{ url_for('register') }}" method="POST">
-          {# Automatically includes CSRF token if Flask-WTF CSRFProtect is enabled #}
           {% if csrf_token is defined %}
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           {% endif %}
@@ -30,7 +30,7 @@
               class="form-control pb-form-control {{ 'is-invalid' if field_errors.get('username') }}"
               id="username"
               name="username"
-              placeholder="Username"
+              placeholder="Choose a username"
               autocomplete="username"
               value="{{ request.form.get('username', '') }}"
               required
@@ -50,7 +50,7 @@
               name="email"
               placeholder="you@example.com"
               autocomplete="email"
-              value="{{ request.form.get('email', '') }}"
+              value="{{ request.form.get('email', request.args.get('email', '')) }}"
               required
             >
             {% if field_errors.get('email') %}
@@ -118,9 +118,8 @@
             </div>
           </div>
 
-          <button type="submit" class="btn btn-pb-coral btn-pb-lg w-100">
+          <button type="submit" class="btn btn-pb-dark btn-pb-lg w-100">
             Create Account
-            <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
           </button>
         </form>
 

@@ -3,126 +3,141 @@
 {% block title %}Post Box | Send emails from your own account, simply and securely{% endblock %}
 
 {% block content %}
-  {% set features = [
+  {% set bento_features = [
     {
-      "pastel": "pb-pastel-butter",
-      "icon": "bi-envelope-at-fill",
+      "tone": "pb-bento-butter",
+      "metric": "3 Providers",
       "title": "Use your own email",
-      "description": "Send directly from your existing Gmail, Outlook, or Yahoo account with no new email address needed."
+      "description": "Connect Gmail, Outlook, or Yahoo using your existing address with zero switching."
     },
     {
-      "pastel": "pb-pastel-blush",
-      "icon": "bi-shield-lock-fill",
-      "title": "Encrypted app passwords",
-      "description": "Your app password is locked away with encryption and never saved as readable text."
+      "tone": "pb-bento-blush",
+      "metric": "Encrypted",
+      "title": "Protected app passwords",
+      "description": "Your app password is locked with encryption and never stored in plain text."
     },
     {
-      "pastel": "pb-pastel-mint",
-      "icon": "bi-lightning-charge-fill",
-      "title": "Compose and send in seconds",
-      "description": "Write your message in a calm, clutter-free screen and send it right away."
-    },
-    {
-      "pastel": "pb-pastel-sky",
-      "icon": "bi-clock-history",
-      "title": "Send history and status tracking",
-      "description": "See every email you sent and check whether it was delivered, all in one place."
-    },
-    {
-      "pastel": "pb-pastel-lilac",
-      "icon": "bi-plug-fill",
+      "tone": "pb-bento-mint",
+      "metric": "1-Click",
       "title": "Test your connection before sending",
-      "description": "Make sure your email account is connected properly with a quick one-click check."
+      "description": "Verify your email setup works cleanly before you send a single message."
     },
     {
-      "pastel": "pb-pastel-white",
-      "icon": "bi-person-check-fill",
+      "tone": "pb-bento-sky",
+      "metric": "Instant",
+      "title": "Compose and send in seconds",
+      "description": "Write your message in a calm, distraction-free screen and deliver right away."
+    },
+    {
+      "tone": "pb-bento-cream",
+      "metric": "Live Log",
+      "title": "Send history and status tracking",
+      "description": "Review every outgoing email and spot any delivery issue immediately."
+    },
+    {
+      "tone": "pb-bento-sage",
+      "metric": "Private",
       "title": "Secure user accounts",
-      "description": "Your own private sign-in keeps your connected email details and history just for you."
+      "description": "Your sign-in keeps your connected inbox settings and message log private."
     }
   ] %}
 
   {% set steps = [
     {
-      "number": "1",
+      "icon": "bi-person-plus-fill",
+      "step": "Step 01",
       "title": "Register",
-      "description": "Create your free Post Box account in less than a minute."
+      "description": "Create your free Post Box account in under a minute with your username and email."
     },
     {
-      "number": "2",
+      "icon": "bi-key-fill",
+      "step": "Step 02",
       "title": "Connect your email with an app password",
-      "description": "Pick Gmail, Outlook, or Yahoo and paste your app password safely."
+      "description": "Add Gmail, Outlook, or Yahoo safely using an app password instead of your main password."
     },
     {
-      "number": "3",
+      "icon": "bi-send-check-fill",
+      "step": "Step 03",
       "title": "Compose and send",
-      "description": "Check your connection, write your message, and send with confidence."
+      "description": "Test your connection, write your email, and track delivery status in one view."
     }
   ] %}
 
-  <!-- 1. Hero Section (Clean Framed Split Card) -->
-  <section class="pb-hero pt-2">
+  <!-- 1. Soft Mint Editorial Hero Band -->
+  <section class="pb-hero-band">
     <div class="pb-container">
-      <div class="pb-hero-card">
-        <div class="row align-items-center gy-4">
-          <div class="col-lg-6">
-            <h1 class="pb-hero-title">
-              Send emails from your own account,
-              <span class="pb-hero-accent">simply and securely</span>
-            </h1>
-            <p class="pb-hero-subtitle">
-              Connect your Gmail, Outlook, or Yahoo account using a safe app password. Write emails, check your connection, and track what you send in one clean place.
-            </p>
-            <div class="d-flex flex-wrap gap-3 pb-cta-actions">
-              <a href="{{ url_for('register') }}" class="btn btn-pb-coral btn-pb-lg">
-                Get Started
-                <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
-              </a>
-              <a href="{{ url_for('login') }}" class="btn btn-pb-outline btn-pb-lg">
-                Login
-              </a>
-            </div>
-          </div>
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <h1 class="pb-hero-title">
+            Send emails from your own account, simply and securely.
+          </h1>
+          <p class="pb-hero-subtitle">
+            Connect Gmail, Outlook, or Yahoo with a safe app password. Write emails, check your connection, and track every message from one clean workspace.
+          </p>
 
-          <div class="col-lg-6">
-            <div class="pb-hero-art">
-              <img
-                src="{{ url_for('static', filename='img/hero-illustration.svg') }}"
-                alt="Flat vector illustration of a person at a laptop sending emails with floating envelopes, a soaring paper plane, and a lock badge"
-                class="img-fluid w-100"
-                width="500"
-                height="380"
-              >
-            </div>
+          <!-- Pill Email Start Form (redirects directly to Register) -->
+          <form action="{{ url_for('register') }}" method="GET" class="pb-hero-pill-form">
+            <input
+              type="email"
+              name="email"
+              class="pb-hero-pill-input"
+              placeholder="Enter your email address"
+              aria-label="Enter your email address to get started"
+            >
+            <button type="submit" class="btn btn-pb-dark">
+              Get Started
+            </button>
+          </form>
+
+          <div class="pb-trust-line">
+            <span class="pb-trust-stars" aria-hidden="true">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </span>
+            <span>Works with Gmail, Outlook &amp; Yahoo</span>
+            <a href="{{ url_for('login') }}" class="pb-auth-link">Already registered? Login</a>
           </div>
+        </div>
+
+        <div class="col-lg-6">
+          <img
+            src="{{ url_for('static', filename='img/hero-illustration.svg') }}"
+            alt="Minimalist preview of Post Box inbox showing a connected Gmail account, recent sent emails, and a security lock badge"
+            class="img-fluid w-100"
+            width="480"
+            height="360"
+          >
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Features Section (Pastel Bento Grid) -->
+  <!-- 2. Pastel Bento Features Grid -->
   <section id="features" class="pb-section">
     <div class="pb-container">
-      <div class="row align-items-end gy-3 mb-4 pb-2 reveal">
+      <div class="row align-items-end gy-3 mb-5 reveal">
         <div class="col-lg-6">
-          <h2 class="pb-section-title">Everything you need to send with confidence</h2>
+          <h2 class="pb-section-title mb-0">Everything You Need To Send Simply.</h2>
         </div>
         <div class="col-lg-6">
           <p class="pb-section-subtitle ms-lg-auto mb-0">
-            Designed to keep email sending simple, fast, and private without confusing setup.
+            Post Box gives you clean tools to connect your inbox, test your link, and send emails without clutter.
           </p>
         </div>
       </div>
 
       <div class="row g-4">
-        {% for feature in features %}
+        {% for item in bento_features %}
           <div class="col-12 col-md-6 col-lg-4 reveal">
-            <article class="pb-bento-card {{ feature.pastel }}">
-              <div class="pb-card-icon" aria-hidden="true">
-                <i class="bi {{ feature.icon }}"></i>
+            <article class="pb-bento-card {{ item.tone }}">
+              <div class="pb-bento-metric">{{ item.metric }}</div>
+              <div>
+                <h3 class="pb-bento-title">{{ item.title }}</h3>
+                <p class="pb-bento-desc">{{ item.description }}</p>
               </div>
-              <h3 class="pb-card-title">{{ feature.title }}</h3>
-              <p class="pb-card-desc">{{ feature.description }}</p>
             </article>
           </div>
         {% endfor %}
@@ -130,13 +145,13 @@
     </div>
   </section>
 
-  <!-- 3. How It Works Section -->
-  <section id="how-it-works" class="pb-section pt-2">
+  <!-- 3. How It Works (Clean White 3-Column Cards) -->
+  <section id="how-it-works" class="pb-section pb-surface-band">
     <div class="pb-container">
       <div class="text-center mb-5 reveal">
         <h2 class="pb-section-title">How Post Box works</h2>
         <p class="pb-section-subtitle mx-auto">
-          No complicated settings. Connect your email once and start sending in three easy steps.
+          Three simple steps from signing up to sending from your own email address.
         </p>
       </div>
 
@@ -144,9 +159,14 @@
         {% for step in steps %}
           <div class="col-12 col-md-4 reveal">
             <div class="pb-step-card">
-              <div class="pb-step-circle" aria-hidden="true">{{ step.number }}</div>
-              <h3 class="pb-card-title">{{ step.title }}</h3>
-              <p class="pb-card-desc">{{ step.description }}</p>
+              <div>
+                <div class="pb-step-icon" aria-hidden="true">
+                  <i class="bi {{ step.icon }}"></i>
+                </div>
+                <h3 class="pb-bento-title">{{ step.title }}</h3>
+                <p class="pb-bento-desc">{{ step.description }}</p>
+              </div>
+              <span class="pb-step-pill">{{ step.step }}</span>
             </div>
           </div>
         {% endfor %}
@@ -154,39 +174,55 @@
     </div>
   </section>
 
-  <!-- 4. Security Highlight Card -->
-  <section id="security" class="pb-section pt-2">
+  <!-- 4. Split Security Highlight -->
+  <section id="security" class="pb-section">
     <div class="pb-container">
-      <div class="pb-security-card reveal">
-        <div class="row align-items-center gy-4 text-center text-md-start">
-          <div class="col-12 col-md-auto">
-            <div class="pb-security-lock" aria-hidden="true">
-              <i class="bi bi-lock-fill"></i>
+      <div class="row g-4 align-items-stretch reveal">
+        <div class="col-lg-5">
+          <div class="pb-security-visual text-center">
+            <div class="pb-step-icon mx-auto mb-3" style="width: 64px; height: 64px; font-size: 1.65rem;" aria-hidden="true">
+              <i class="bi bi-shield-lock-fill"></i>
             </div>
-          </div>
-          <div class="col-12 col-md">
-            <h2 class="pb-security-title">Your app password is encrypted and never stored in plain text</h2>
-            <p class="pb-security-desc mb-0">
-              Your main email password stays completely private with you. Post Box locks your app password with encryption so nobody can read it.
+            <h3 class="pb-bento-title fs-5">Zero plain-text passwords</h3>
+            <p class="pb-bento-desc mx-auto" style="max-width: 300px;">
+              Your primary email password never enters Post Box. Only an encrypted app password is used.
             </p>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="pb-security-panel">
+            <h2 class="pb-section-title">Your app password is encrypted and never stored in plain text.</h2>
+            <p class="pb-bento-desc mb-0" style="font-size: 0.98rem;">
+              Security is built into every step so your inbox stays under your control.
+            </p>
+            <ul class="pb-check-list">
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> App passwords encrypted before storage</li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Main email password stays completely private</li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Test your connection before sending</li>
+            </ul>
+            <div>
+              <a href="{{ url_for('register') }}" class="btn btn-pb-dark btn-pb-lg">
+                Create Free Account
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. Final Call-to-Action Band -->
-  <section class="pb-section pt-2">
+  <!-- 5. Bottom Light CTA Banner -->
+  <section class="pb-section pt-0">
     <div class="pb-container">
       <div class="pb-cta-card reveal">
         <h2 class="pb-section-title mb-2">Ready to start sending?</h2>
         <p class="pb-section-subtitle mx-auto mb-4">
-          Create your account in under a minute and send your first email from your own inbox.
+          Set up your Post Box account in under a minute and send emails right from your own inbox.
         </p>
         <div class="d-flex flex-wrap justify-content-center gap-3 pb-cta-actions">
-          <a href="{{ url_for('register') }}" class="btn btn-pb-coral btn-pb-lg">
+          <a href="{{ url_for('register') }}" class="btn btn-pb-dark btn-pb-lg">
             Register
-            <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
           </a>
           <a href="{{ url_for('login') }}" class="btn btn-pb-outline btn-pb-lg">
             Login

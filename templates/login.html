@@ -2,6 +2,7 @@
 
 {% block title %}Login | Post Box{% endblock %}
 {% block meta_description %}Sign in to your Post Box account to send emails from your own inbox simply and securely.{% endblock %}
+{% block body_class %}pb-page-soft{% endblock %}
 
 {% block content %}
   {% set field_errors = errors if errors is defined and errors else {} %}
@@ -23,7 +24,6 @@
         {% endif %}
 
         <form id="loginForm" action="{{ url_for('login') }}" method="POST">
-          {# Automatically includes CSRF token if Flask-WTF CSRFProtect is enabled #}
           {% if csrf_token is defined %}
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           {% endif %}
@@ -84,15 +84,14 @@
                 value="1"
                 {% if request.form.get('remember') %}checked{% endif %}
               >
-              <label class="form-check-label small fw-semibold" for="remember" style="color: var(--pb-muted);">
+              <label class="form-check-label small fw-medium" for="remember" style="color: var(--pb-muted);">
                 Keep me signed in
               </label>
             </div>
           </div>
 
-          <button type="submit" class="btn btn-pb-coral btn-pb-lg w-100">
+          <button type="submit" class="btn btn-pb-dark btn-pb-lg w-100">
             Login
-            <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
           </button>
         </form>
 
